@@ -1,0 +1,21 @@
+{
+    "KPlugin": {
+        "Name": "Window switcher",
+        "Description": "More sensible window switching for kwin.",
+        "Icon": "preferences-system-windows",
+        
+        "Authors": [
+            {
+                "Email": "ndk4work@gmail.com",
+                "Name": "Nikola Hristov"
+            }
+        ],
+        "Id": "window-switcher",
+        "Version": "1.0",
+        "License": "GPLv3",
+        "Website": "https://github.com/iexavl/kde-window-switcher"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js",
+    "KPackageStructure": "KWin/Script"
+}
