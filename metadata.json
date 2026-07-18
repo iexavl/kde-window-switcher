@@ -1,7 +1,7 @@
 {
     "KPlugin": {
         "Name": "Window switcher",
-        "Description": "More sensible window switching for kwin.",
+        "Description": "More sensible window switching for kwin. The way kwin switches windows left/right/up/down seems to be by comparing their x and y positions. \nSo if you want a window to the right, kwin will give you the window whose x position is closest to the current one's x position. But that is not the right window by definition. The way this works is by comparing the right border of the current window against the x positions of other windows and their equivalents for other directions.",
         "Icon": "preferences-system-windows",
         
         "Authors": [

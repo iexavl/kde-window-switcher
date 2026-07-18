@@ -46,7 +46,7 @@ function choose(dir, currentWin, windowList) {
           return [I32_MAX - delta, false]
         }
 
-        if (cg.y <= other.y) {
+        if (other_y_h >= cg.y) {
           return [NaN, true]
         }
 
@@ -62,8 +62,7 @@ function choose(dir, currentWin, windowList) {
           return [I32_MIN - delta, false]
         }
 
-        const other_y_h = other.y + other.height
-        if (current_y_h >= other_y_h) {
+        if (current_y_h >= other.y) {
           return [NaN, true]
         }
         return [delta, false]
@@ -79,7 +78,7 @@ function choose(dir, currentWin, windowList) {
           return [I32_MAX - delta, false]
         }
 
-        if (cg.x <= other.x) {
+        if (other_x_w >= cg.x) {
           return [NaN, true]
         }
 
@@ -97,7 +96,7 @@ function choose(dir, currentWin, windowList) {
         }
         const other_window_x_w = other.x + other.width
 
-        if (current_x_w >= other_window_x_w) {
+        if (other_window_x_w <= current_x_w) {
           return [NaN, true]
         }
 
@@ -112,6 +111,17 @@ function choose(dir, currentWin, windowList) {
   return null
 }
 
+function onCurrentDesktop(win) {
+  if (win.onAllDesktops) return true;
+  const cur = workspace.currentDesktop;
+  // KWin 6+: win.desktops is an array of VirtualDesktop objects
+  if (win.desktops !== undefined) {
+    return win.desktops.indexOf(cur) !== -1;
+  }
+  // Older KWin: win.desktop is a number, -1 means all desktops
+  return win.desktop === cur || win.desktop === -1;
+}
+
 function focusDirection(dir) {
   const cur = workspace.activeWindow
 
@@ -124,6 +134,7 @@ function focusDirection(dir) {
     && w.normalWindow
     && !w.deleted
     && !w.minimized
+    && onCurrentDesktop(w)
   ).reverse();
 
   const window = choose(dir, cur, windows)
@@ -142,28 +153,28 @@ function focusDirection(dir) {
 }
 registerShortcut(
   "SensibleFocusRight",
-  "Sensible Focus Window to the Right",
+  "Sensible Focus: Window to the Right",
   "Meta+l",
   () => focusDirection("right")
 );
 
 registerShortcut(
   "SensibleFocusLeft",
-  "Sensible Focus Window to the Left",
+  "Sensible Focus: Window to the Left",
   "Meta+h",
   () => focusDirection("left")
 );
 
 registerShortcut(
   "SensibleFocusDown",
-  "Sensible Focus Window Below",
+  "Sensible Focus: Window Below",
   "Meta+j",
   () => focusDirection("down")
 );
 
 registerShortcut(
   "SensibleFocusUp",
-  "Sensible Focus Window Above",
+  "Sensible Focus: Window Above",
   "Meta+k",
   () => focusDirection("up")
 );
